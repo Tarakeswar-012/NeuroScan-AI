@@ -112,7 +112,9 @@ NeuroScan-AI/
 │ ├── app.py # Flask application
 
 │ ├── requirements.txt # Dependencies
+
 │ ├── README.md # Project documentation
 
 │ └── templates/
+
 │ └── index.html # Web interface
