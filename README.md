@@ -80,7 +80,7 @@ Classifies MRI images into 4 categories: Glioma, Meningioma, No Tumor, and Pitui
 ## Installation
 
 1. Clone the repository
-   git clone https://github.com/YOUR_USERNAME/NeuroScan-AI.git
+   git clone https://github.com/Tarakeswar-012/NeuroScan-AI.git
 
 2. Navigate to project folder
    cd NeuroScan-AI
@@ -106,9 +106,13 @@ Classifies MRI images into 4 categories: Glioma, Meningioma, No Tumor, and Pitui
 
 NeuroScan-AI/
 ├── PROJECT_1.ipynb # Training notebook
+
 ├── neuroscan_flask/
+
 │ ├── app.py # Flask application
+
 │ ├── requirements.txt # Dependencies
 │ ├── README.md # Project documentation
+
 │ └── templates/
 │ └── index.html # Web interface
