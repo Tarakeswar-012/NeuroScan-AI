@@ -2,8 +2,6 @@
 
 ## Overview
 
-## Overview
-
 NeuroScan AI is a medical imaging AI system that classifies brain tumors from MRI scans using ResNet50 transfer learning. The system detects 4 tumor types with 94.50% accuracy and provides real-time predictions through a Flask web interface.
 
 --->Brain tumor classification system using ResNet50 deep learning model.
