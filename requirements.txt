@@ -1,0 +1,9 @@
+# Neuroscan AI - BRAIN TUMOR CLASSIFATION USING RESNET50
+
+torch
+torchvision
+flask
+Pillow
+numpy
+scikit-learn
+matplotlib

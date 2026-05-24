@@ -1,0 +1,143 @@
+<!doctype html>
+<html>
+  <head>
+    <title>NeuroScan AI</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", sans-serif;
+      }
+
+      body {
+        background-color: #f0f4f8;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+      }
+
+      .container {
+        background: white;
+        padding: 40px;
+        border-radius: 16px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        width: 450px;
+        text-align: center;
+      }
+
+      h1 {
+        color: #2e7d32;
+        font-size: 24px;
+        margin-bottom: 8px;
+      }
+
+      p.subtitle {
+        color: #777;
+        font-size: 14px;
+        margin-bottom: 30px;
+      }
+
+      .upload-box {
+        border: 2px dashed #a5d6a7;
+        border-radius: 12px;
+        padding: 30px;
+        margin-bottom: 20px;
+        cursor: pointer;
+        background: #f9fbe7;
+      }
+
+      .upload-box input {
+        display: none;
+      }
+
+      .upload-box label {
+        cursor: pointer;
+        color: #388e3c;
+        font-weight: bold;
+      }
+
+      .upload-box p {
+        color: #999;
+        font-size: 13px;
+        margin-top: 8px;
+      }
+
+      button {
+        background-color: #2e7d32;
+        color: white;
+        border: none;
+        padding: 12px 40px;
+        border-radius: 8px;
+        font-size: 16px;
+        cursor: pointer;
+        width: 100%;
+      }
+
+      button:hover {
+        background-color: #1b5e20;
+      }
+
+      .result {
+        margin-top: 30px;
+        padding: 20px;
+        background: #e8f5e9;
+        border-radius: 12px;
+      }
+
+      .result h2 {
+        color: #2e7d32;
+        font-size: 20px;
+      }
+
+      .result p {
+        color: #555;
+        font-size: 15px;
+        margin-top: 8px;
+      }
+
+      .confidence {
+        font-size: 28px;
+        font-weight: bold;
+        color: #388e3c;
+        margin-top: 8px;
+      }
+    </style>
+  </head>
+  <script>
+    function showFileName(input) {
+      const fileName = input.files[0].name;
+      document.getElementById("file-name").textContent = fileName;
+    }
+  </script>
+  <body>
+    <div class="container">
+      <h1>NeuroScan AI</h1>
+      <p class="subtitle">Brain Tumor Classification using ResNet50</p>
+
+      <form method="POST" enctype="multipart/form-data">
+        <div class="upload-box">
+          <label for="image">Choose MRI Image</label>
+          <input
+            type="file"
+            id="image"
+            name="image"
+            accept="image/*"
+            onchange="showFileName(this)"
+          />
+          <p id="file-name">Supported: JPG, PNG</p>
+        </div>
+        <button type="submit">Predict</button>
+      </form>
+
+      {% if prediction %}
+      <div class="result">
+        <h2>Prediction: {{ prediction }}</h2>
+        <p>Confidence</p>
+        <div class="confidence">{{ confidence }}</div>
+      </div>
+      {% endif %}
+    </div>
+  </body>
+</html>
